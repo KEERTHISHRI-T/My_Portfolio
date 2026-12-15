@@ -130,3 +130,30 @@ window.addEventListener('scroll', () => {
         link.classList.toggle('active', link.getAttribute('href') === '#' + activeSection);
     });
 });
+
+
+// Mobile three-dot navigation menu
+(() => {
+    const menuButton = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileNavMenu');
+    if (!menuButton || !mobileMenu) return;
+
+    menuButton.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('is-open');
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('is-open');
+            menuButton.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!mobileMenu.contains(event.target) && !menuButton.contains(event.target)) {
+            mobileMenu.classList.remove('is-open');
+            menuButton.setAttribute('aria-expanded', 'false');
+        }
+    });
+})();
